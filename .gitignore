@@ -5,3 +5,4 @@ venv/
 .env
 vibepost.db
 models/*.gguf
+.vscode/
