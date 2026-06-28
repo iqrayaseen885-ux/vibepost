@@ -47,12 +47,12 @@ repo_checks:
   tags:
     - windows
   script:
-    - if (!(Test-Path README.md)) { exit 1 }
-    - if (!(Test-Path LICENSE)) { exit 1 }
-    - if (!(Test-Path CONTRIBUTING.md)) { exit 1 }
-    - if (!(Test-Path CHANGELOG.md)) { exit 1 }
-    - if (!(Test-Path spec.md)) { exit 1 }
-    - if (!(Test-Path work-plan.md)) { exit 1 }
-    - Select-String -Path LICENSE -Pattern "GPL"
-    - Select-String -Path README.md -Pattern "CPU"
-    - Select-String -Path README.md -Pattern "Offline"
+    - powershell -Command "if (!(Test-Path README.md)) { exit 1 }"
+    - powershell -Command "if (!(Test-Path LICENSE)) { exit 1 }"
+    - powershell -Command "if (!(Test-Path CONTRIBUTING.md)) { exit 1 }"
+    - powershell -Command "if (!(Test-Path CHANGELOG.md)) { exit 1 }"
+    - powershell -Command "if (!(Test-Path spec.md)) { exit 1 }"
+    - powershell -Command "if (!(Test-Path work-plan.md)) { exit 1 }"
+    - powershell -Command "Select-String -Path LICENSE -Pattern GPL"
+    - powershell -Command "Select-String -Path README.md -Pattern CPU"
+    - powershell -Command "Select-String -Path README.md -Pattern Offline"
