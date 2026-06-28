@@ -8,39 +8,39 @@ format:
   tags:
     - windows
   script:
-    - python --version
-    - python -m pip install black ruff
-    - python -m black --check .
-    - python -m ruff check .
+    - '& "C:\Users\iqray\AppData\Local\Programs\Python\Python312\python.exe" --version'
+    - '& "C:\Users\iqray\AppData\Local\Programs\Python\Python312\python.exe" -m pip install black ruff'
+    - '& "C:\Users\iqray\AppData\Local\Programs\Python\Python312\python.exe" -m black --check . --target-version py312'
+    - '& "C:\Users\iqray\AppData\Local\Programs\Python\Python312\python.exe" -m ruff check .'
 
 type_check:
   stage: quality
   tags:
     - windows
   script:
-    - python --version
-    - python -m pip install mypy streamlit pandas psutil ollama
-    - python -m mypy app.py services --ignore-missing-imports
+    - '& "C:\Users\iqray\AppData\Local\Programs\Python\Python312\python.exe" --version'
+    - '& "C:\Users\iqray\AppData\Local\Programs\Python\Python312\python.exe" -m pip install mypy streamlit pandas psutil ollama'
+    - '& "C:\Users\iqray\AppData\Local\Programs\Python\Python312\python.exe" -m mypy app.py services --ignore-missing-imports --explicit-package-bases'
 
 security:
   stage: security
   tags:
     - windows
   script:
-    - python --version
-    - python -m pip install bandit pip-audit
-    - python -m bandit -r . -x .venv
-    - python -m pip_audit || true
+    - '& "C:\Users\iqray\AppData\Local\Programs\Python\Python312\python.exe" --version'
+    - '& "C:\Users\iqray\AppData\Local\Programs\Python\Python312\python.exe" -m pip install bandit pip-audit'
+    - '& "C:\Users\iqray\AppData\Local\Programs\Python\Python312\python.exe" -m bandit -r . -x .venv'
+    - '& "C:\Users\iqray\AppData\Local\Programs\Python\Python312\python.exe" -m pip_audit || exit 0'
 
 tests:
   stage: test
   tags:
     - windows
   script:
-    - python --version
-    - python -m pip install pytest
-    - python -m compileall .
-    - python -m pytest || true
+    - '& "C:\Users\iqray\AppData\Local\Programs\Python\Python312\python.exe" --version'
+    - '& "C:\Users\iqray\AppData\Local\Programs\Python\Python312\python.exe" -m pip install pytest'
+    - '& "C:\Users\iqray\AppData\Local\Programs\Python\Python312\python.exe" -m compileall .'
+    - '& "C:\Users\iqray\AppData\Local\Programs\Python\Python312\python.exe" -m pytest || exit 0'
 
 repo_checks:
   stage: quality
