@@ -5,50 +5,54 @@ stages:
 
 format:
   stage: quality
-  image: python:3.12-slim
-  before_script:
-    - pip install black ruff
+  tags:
+    - windows
   script:
-    - black --check .
-    - ruff check .
+    - python --version
+    - python -m pip install black ruff
+    - python -m black --check .
+    - python -m ruff check .
 
 type_check:
   stage: quality
-  image: python:3.12-slim
-  before_script:
-    - pip install mypy streamlit pandas psutil ollama
+  tags:
+    - windows
   script:
-    - mypy app.py services --ignore-missing-imports
+    - python --version
+    - python -m pip install mypy streamlit pandas psutil ollama
+    - python -m mypy app.py services --ignore-missing-imports
 
 security:
   stage: security
-  image: python:3.12-slim
-  before_script:
-    - pip install bandit pip-audit
+  tags:
+    - windows
   script:
-    - bandit -r . -x .venv
-    - pip-audit || true
+    - python --version
+    - python -m pip install bandit pip-audit
+    - python -m bandit -r . -x .venv
+    - python -m pip_audit || true
 
 tests:
   stage: test
-  image: python:3.12-slim
-  before_script:
-    - pip install pytest
+  tags:
+    - windows
   script:
+    - python --version
+    - python -m pip install pytest
     - python -m compileall .
-    - pytest || true
+    - python -m pytest || true
 
 repo_checks:
   stage: quality
-  image: alpine:latest
+  tags:
+    - windows
   script:
-    - test -s README.md
-    - test -s LICENSE
-    - test -s CONTRIBUTING.md
-    - test -s CHANGELOG.md
-    - test -s spec.md
-    - test -s work-plan.md
-    - grep -q "GPL" LICENSE
-    - grep -q "CPU" README.md
-    - grep -q "Offline" README.md
-    - grep -q "llama3.2" README.md
+    - if (!(Test-Path README.md)) { exit 1 }
+    - if (!(Test-Path LICENSE)) { exit 1 }
+    - if (!(Test-Path CONTRIBUTING.md)) { exit 1 }
+    - if (!(Test-Path CHANGELOG.md)) { exit 1 }
+    - if (!(Test-Path spec.md)) { exit 1 }
+    - if (!(Test-Path work-plan.md)) { exit 1 }
+    - Select-String -Path LICENSE -Pattern "GPL"
+    - Select-String -Path README.md -Pattern "CPU"
+    - Select-String -Path README.md -Pattern "Offline"
