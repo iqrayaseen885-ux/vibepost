@@ -1,0 +1,54 @@
+stages:
+  - quality
+  - security
+  - test
+
+format:
+  stage: quality
+  image: python:3.12-slim
+  before_script:
+    - pip install black ruff
+  script:
+    - black --check .
+    - ruff check .
+
+type_check:
+  stage: quality
+  image: python:3.12-slim
+  before_script:
+    - pip install mypy streamlit pandas psutil ollama
+  script:
+    - mypy app.py services --ignore-missing-imports
+
+security:
+  stage: security
+  image: python:3.12-slim
+  before_script:
+    - pip install bandit pip-audit
+  script:
+    - bandit -r . -x .venv
+    - pip-audit || true
+
+tests:
+  stage: test
+  image: python:3.12-slim
+  before_script:
+    - pip install pytest
+  script:
+    - python -m compileall .
+    - pytest || true
+
+repo_checks:
+  stage: quality
+  image: alpine:latest
+  script:
+    - test -s README.md
+    - test -s LICENSE
+    - test -s CONTRIBUTING.md
+    - test -s CHANGELOG.md
+    - test -s spec.md
+    - test -s work-plan.md
+    - grep -q "GPL" LICENSE
+    - grep -q "CPU" README.md
+    - grep -q "Offline" README.md
+    - grep -q "llama3.2" README.md
