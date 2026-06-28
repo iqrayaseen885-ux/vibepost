@@ -1,8 +1,8 @@
 import json
+
 import ollama
 
 from services.prompts import SYSTEM_PROMPT
-
 
 MODEL = "llama3.2:latest"
 

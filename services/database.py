@@ -59,8 +59,6 @@ def save_post(data, raw_text):
 
 
 def get_history():
-    cursor.execute(
-        "SELECT * FROM posts ORDER BY id DESC LIMIT 20"
-    )
+    cursor.execute("SELECT * FROM posts ORDER BY id DESC LIMIT 20")
 
     return cursor.fetchall()
